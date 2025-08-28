@@ -1,0 +1,53 @@
+
+LLM Data pre-processing
+
+	Most enterprise data is varied and unstructured. Therefore it is crucial to be able to process it properly for our LLM to have relevant context.
+
+	For example: pdf document data can be divided into:
+	- Title
+	- Narrative text
+	- List item
+	- Table
+	- Image
+
+	Each of the above element must be enriched with metadata:
+	- Filename
+	- Filetype
+	- Page number
+	- Section
+
+	Summary of challenges
+	- Content Cues - each document is different, i.e., their format
+	- Standardization - difficult task
+	- Extraction variability
+	- Metadata insight
+
+Pre-processing steps
+
+	- Normalizing Content: Most expensive, but needed at any cost. Common formats include JSON, etc.
+
+	- Data Serialization: Allows you to re-use the pre-processed documents without having to run the pre-processing again and again.
+
+Some issues with semantic search (which is commonly done in RAG)
+
+	- Too many matches: in cases with a large number of documents, too many semantically similar matches
+
+	- Most recent information: users may want the most recent information, not just the most semantically similar
+
+	- Loss of important information: i.e., within the document that's relevant to the search, such as sectional information
+
+Solution to above: Hybrid Search!
+
+	- It's a search strategy that combines semantic search with other information retrieval techniques such as filtering and keyword search
+
+	- Filtering options: metadata from documents provides filtering options for hybrid search
+
+Chunking
+	
+	This is also a pre-processing step required for large documents. It is important because LLM's have finite context.
+
+	Never chunk at token or character level, instead chunk at an atomic level (i.e. a paragraph, page, etc) so that you get coherent chunks
+
+	Ensure all chunks are of same size
+
+	
